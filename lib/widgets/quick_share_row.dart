@@ -1,38 +1,29 @@
 import 'package:flutter/material.dart';
-import 'brand_icons.dart';
 
 class QuickShareRow extends StatelessWidget {
   final void Function(String platform) onShareTap;
 
   const QuickShareRow({super.key, required this.onShareTap});
 
-  static const _igGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFFFEDA75), Color(0xFFD62976), Color(0xFF962FBF)],
-  );
-
   @override
   Widget build(BuildContext context) {
     final icons = <_ShareIcon>[
-      _ShareIcon('instagram_post', const InstagramMark(size: 13),
-          gradient: _igGradient),
-      _ShareIcon('instagram_story', const InstagramMark(size: 13),
-          gradient: _igGradient),
-      _ShareIcon('facebook_post', const FacebookMark(size: 14),
-          color: const Color(0xFF1877F2)),
-      _ShareIcon('facebook_page', const FacebookMark(size: 14),
-          color: const Color(0xFF3B5998)),
-      _ShareIcon('messenger', const MessengerMark(size: 14),
-          color: const Color(0xFF00B2FF)),
-      _ShareIcon('tiktok', const TikTokMark(size: 15), color: Colors.black),
+      _ShareIcon('instagram_post', 'assets/images/icons/instagram_solid.png'),
+      _ShareIcon(
+          'instagram_story', 'assets/images/icons/instagram_outline.png'),
+      _ShareIcon('facebook_post', 'assets/images/icons/facebook_solid.png'),
+      _ShareIcon('facebook_page', 'assets/images/icons/facebook_outline.png'),
+      _ShareIcon('messenger', 'assets/images/icons/messenger.png'),
+      _ShareIcon('tiktok', 'assets/images/icons/tiktok.png'),
     ];
 
     return Row(
       children: [
-        const Text('Quick share to:',
-            style: TextStyle(
-        fontFamily: 'Quicksand',fontSize: 11, color: Colors.white)),
+        const Text(
+          'Quick share to:',
+          style: TextStyle(
+              fontFamily: 'Quicksand', fontSize: 11, color: Colors.white),
+        ),
         const SizedBox(width: 8),
         Expanded(
           child: Row(
@@ -40,16 +31,10 @@ class QuickShareRow extends StatelessWidget {
             children: icons.map((icon) {
               return GestureDetector(
                 onTap: () => onShareTap(icon.platform),
-                child: Container(
+                child: Image.asset(
+                  icon.assetPath,
                   width: 26,
                   height: 26,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: icon.gradient == null ? icon.color : null,
-                    gradient: icon.gradient,
-                  ),
-                  alignment: Alignment.center,
-                  child: icon.child,
                 ),
               );
             }).toList(),
@@ -62,9 +47,7 @@ class QuickShareRow extends StatelessWidget {
 
 class _ShareIcon {
   final String platform;
-  final Widget child;
-  final Color? color;
-  final Gradient? gradient;
+  final String assetPath;
 
-  const _ShareIcon(this.platform, this.child, {this.color, this.gradient});
+  const _ShareIcon(this.platform, this.assetPath);
 }

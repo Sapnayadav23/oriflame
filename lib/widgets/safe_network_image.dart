@@ -47,8 +47,6 @@ class SafeNetworkImage extends StatelessWidget {
   }
 }
 
-/// A circular avatar that falls back to a plain colored circle with an
-/// icon when the network image can't load, instead of throwing.
 class SafeCircleAvatar extends StatelessWidget {
   final String url;
   final double radius;

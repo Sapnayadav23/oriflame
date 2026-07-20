@@ -38,8 +38,6 @@ class StatusBadge extends StatelessWidget {
                     ? NetworkImage(backgroundImageUrl!)
                     : AssetImage(backgroundImageUrl!) as ImageProvider,
                 fit: BoxFit.cover,
-                // Darkens the image slightly so the white icon/text on
-                // top stay readable regardless of the image's colours.
                 colorFilter: ColorFilter.mode(
                   Colors.black.withOpacity(0.25),
                   BlendMode.darken,

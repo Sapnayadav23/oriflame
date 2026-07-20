@@ -38,81 +38,88 @@ class _ShareLoadingOverlayState extends State<ShareLoadingOverlay> {
     if (mounted) widget.onFinished();
   }
 
-  @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-            child: Container(color: Colors.black.withOpacity(0.35)),
-          ),
-        ),
-        Center(
-          child: Container(
-            width: 220,
-            padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 18),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black26,
-                  blurRadius: 16,
-                  offset: Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.primaryGreen, width: 1.5),
-                  ),
-                  child: const Icon(Icons.autorenew,
-                      color: AppColors.primaryGreen, size: 18),
-                ),
-                const SizedBox(height: 12),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
-                  child: Text(
-                    _steps[_currentStep],
-                    key: ValueKey(_currentStep),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-        fontFamily: 'Quicksand',
-                      fontSize: 12,
-                      color: AppColors.textGrey,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: TweenAnimationBuilder<double>(
-                    duration: const Duration(milliseconds: 900),
-                    tween: Tween(
-                      begin: _currentStep / _steps.length,
-                      end: (_currentStep + 1) / _steps.length,
-                    ),
-                    builder: (context, value, _) => LinearProgressIndicator(
-                      value: value,
-                      minHeight: 4,
-                      backgroundColor: AppColors.divider,
-                      valueColor: const AlwaysStoppedAnimation(
-                          AppColors.primaryGreen),
-                    ),
-                  ),
-                ),
-              ],
+    return Material(
+      // 👈 YE LINE ADD KARO
+      type: MaterialType.transparency, // 👈 YE LINE ADD KARO
+      child: Stack(
+        // 👈 ORIGINAL "return Stack(" ko "child: Stack(" bana do
+        children: [
+          Positioned.fill(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+              child: Container(color: Colors.black.withOpacity(0.35)),
             ),
           ),
-        ),
-      ],
+          Center(
+            child: Container(
+              width: 220,
+              padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 18),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 16,
+                    offset: Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border:
+                          Border.all(color: AppColors.primaryGreen, width: 1.5),
+                    ),
+                    child: Image.asset(
+                      'assets/images/green_check.png',
+                   
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    child: Text(
+                      _steps[_currentStep],
+                      key: ValueKey(_currentStep),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: 'Quicksand',
+                        fontSize: 12,
+                        color: AppColors.textGrey,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: TweenAnimationBuilder<double>(
+                      duration: const Duration(milliseconds: 900),
+                      tween: Tween(
+                        begin: _currentStep / _steps.length,
+                        end: (_currentStep + 1) / _steps.length,
+                      ),
+                      builder: (context, value, _) => LinearProgressIndicator(
+                        value: value,
+                        minHeight: 4,
+                        backgroundColor: AppColors.divider,
+                        valueColor: const AlwaysStoppedAnimation(
+                            AppColors.primaryGreen),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ), 
     );
   }
 }
@@ -167,12 +174,14 @@ class _RedirectingScreenState extends State<RedirectingScreen> {
             const Text(
               'from',
               style: TextStyle(
-        fontFamily: 'Quicksand',fontSize: 10, color: AppColors.textGrey),
+                  fontFamily: 'Quicksand',
+                  fontSize: 10,
+                  color: AppColors.textGrey),
             ),
             const Text(
               'Meta',
               style: TextStyle(
-        fontFamily: 'Quicksand',
+                fontFamily: 'Quicksand',
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textGrey,

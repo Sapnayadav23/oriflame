@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oriflame/widgets/app_launcher.dart';
 import '../models/post_model.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
@@ -8,10 +9,6 @@ import '../widgets/share_loading_sheet.dart';
 import '../widgets/top_tab_bar.dart';
 import 'building_posts_screen.dart';
 
-/// The single screen required by the assignment: a vertically-scrollable,
-/// reel-like feed of "Smart Post" cards (Content 10 / 11 / 21 in the
-/// Figma file), each with a delayed product box, editable caption and
-/// quick-share row.
 class SmartPostScreen extends StatefulWidget {
   const SmartPostScreen({super.key});
 
@@ -35,19 +32,16 @@ class _SmartPostScreenState extends State<SmartPostScreen> {
   }
 
   Future<void> _handleShare(String platform) async {
-    // Step 1: push the blurred-backdrop loading overlay ON TOP of the
-    // current post (transparent route so the post behind stays visible
-    // and gets blurred, matching Figma's "Content 4"). Fades in/out
-    // smoothly instead of popping in instantly.
+    
     await Navigator.of(context).push(
       PageRouteBuilder(
         opaque: false,
         barrierColor: Colors.transparent,
         transitionDuration: const Duration(milliseconds: 300),
         reverseTransitionDuration: const Duration(milliseconds: 250),
-        pageBuilder: (_, __, ___) => ShareLoadingOverlay(
-          onFinished: () => Navigator.of(context).pop(),
-        ),
+        pageBuilder: (_, __, ___) => ShareLoadingOverlay(onFinished: () {
+          AppLauncher.openApp(platform); // 👈 ye add karo
+        }),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(
             opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
@@ -57,8 +51,6 @@ class _SmartPostScreenState extends State<SmartPostScreen> {
       ),
     );
     if (!mounted) return;
-    // Step 2: navigate to the "opening <platform>" redirect placeholder
-    // ("Content 5") with a matching fade instead of the default slide.
     await Navigator.of(context).push(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 300),
@@ -89,8 +81,6 @@ class _SmartPostScreenState extends State<SmartPostScreen> {
                   switchInCurve: Curves.easeOutCubic,
                   switchOutCurve: Curves.easeInCubic,
                   transitionBuilder: (child, animation) {
-                    // Fade + gentle upward slide + scale, so the feed feels
-                    // like it "settles in" rather than snapping into place.
                     final slide = Tween<Offset>(
                       begin: const Offset(0, 0.04),
                       end: Offset.zero,
@@ -117,8 +107,7 @@ class _SmartPostScreenState extends State<SmartPostScreen> {
                   child: _isBuilding
                       ? SmartPostsBuildingChecklist(
                           key: const ValueKey('checklist'),
-                          onFinished: () =>
-                              setState(() => _isBuilding = false),
+                          onFinished: () => setState(() => _isBuilding = false),
                         )
                       : PageView.builder(
                           key: const ValueKey('feed'),
@@ -138,8 +127,6 @@ class _SmartPostScreenState extends State<SmartPostScreen> {
                           },
                         ),
                 ),
-                // Floats transparently over the image, not a separate
-                // white bar — matches the Figma reference.
                 if (!_isBuilding)
                   const Positioned(
                     left: 0,

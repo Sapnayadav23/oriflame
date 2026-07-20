@@ -1,15 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Matches Figma "Content 18 -> 19 -> 20" — the Smart Post building/
-/// personalisation checklist.
-///
-/// IMPORTANT: this is deliberately NOT a full screen (no Scaffold/AppBar
-/// of its own). It's embedded directly in [SmartPostScreen]'s body, in
-/// the exact same spot where the post feed will appear — so the header
-/// and tab bar stay visible the whole time and there's no separate
-/// "loading page" navigation. Once the checklist finishes, the parent
-/// swaps this widget out for the real post feed in place.
 class SmartPostsBuildingChecklist extends StatefulWidget {
   final VoidCallback onFinished;
 
@@ -63,41 +54,67 @@ class _SmartPostsBuildingChecklistState
     return Container(
       color: Colors.white,
       width: double.infinity,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              'Building personalised\nSmart Posts for you!',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textDark,
-                height: 1.3,
-              ),
-            ),
-            const SizedBox(height: 28),
-            ...List.generate(_steps.length, (i) {
-              final bool done = i < _completedCount;
-              final bool active = i == _activeStep && !done;
-              return _StepRow(text: _steps[i], done: done, active: active);
-            }),
-            const SizedBox(height: 20),
-            AnimatedOpacity(
-              opacity: _allSet ? 1 : 0,
-              duration: const Duration(milliseconds: 400),
-              child: const Text(
-                'All set! Get ready to share...',
+      height: double.infinity,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Text(
+                'Building personalised\nSmart Posts for you!',
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.textDark,
+                  height: 1.3,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 28),
+              // Wrapping the checklist block in IntrinsicWidth makes it
+              // size to its own natural content width, instead of the
+              // Expanded row inside stretching full-screen-width — so the
+              // whole icon+text block now centers as a group, not just
+              // the heading above it.
+              IntrinsicWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: List.generate(_steps.length, (i) {
+                    final bool done = i < _completedCount;
+                    final bool active = i == _activeStep && !done;
+                    return AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 350),
+                      switchInCurve: Curves.easeOut,
+                      switchOutCurve: Curves.easeIn,
+                      child: _StepRow(
+                        key: ValueKey('$i-$done-$active'),
+                        text: _steps[i],
+                        done: done,
+                        active: active,
+                      ),
+                    );
+                  }),
+                ),
+              ),
+              const SizedBox(height: 20),
+              AnimatedOpacity(
+                opacity: _allSet ? 1 : 0,
+                duration: const Duration(milliseconds: 500),
+                curve: Curves.easeOut,
+                child: const Text(
+                  'All set! Get ready to share...',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textDark,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -110,6 +127,7 @@ class _StepRow extends StatelessWidget {
   final bool active;
 
   const _StepRow({
+    super.key,
     required this.text,
     required this.done,
     required this.active,
@@ -121,6 +139,7 @@ class _StepRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
             width: 22,
@@ -155,14 +174,16 @@ class _StepRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 14),
-          Expanded(
+          Flexible(
             child: AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 250),
               style: TextStyle(
                 fontSize: 13.5,
                 height: 1.3,
-                fontWeight: (done || active) ? FontWeight.w600 : FontWeight.w400,
-                color: (done || active) ? AppColors.textDark : AppColors.textGrey,
+                fontWeight:
+                    (done || active) ? FontWeight.w600 : FontWeight.w400,
+                color:
+                    (done || active) ? AppColors.textDark : AppColors.textGrey,
               ),
               child: Text(text),
             ),

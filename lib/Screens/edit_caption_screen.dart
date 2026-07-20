@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Full-screen caption editor.
-///
-/// Flow from the Figma annotations:
-///  1. Tapping the caption on the feed opens this page (read view).
-///  2. Tapping the caption again focuses the field and opens the keyboard.
-///  3. The "Save" button only becomes enabled once the text actually changes.
 class EditCaptionScreen extends StatefulWidget {
   final String initialCaption;
 
@@ -91,9 +85,6 @@ class _EditCaptionScreenState extends State<EditCaptionScreen> {
           ),
         ],
       ),
-      // Tapping anywhere on the caption text focuses the field + shows
-      // the keyboard, per "When the user clicks on the caption again,
-      // open keyboard to edit the caption".
       body: GestureDetector(
         onTap: () => _focusNode.requestFocus(),
         child: Padding(

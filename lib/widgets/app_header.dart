@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'safe_network_image.dart';
 
-/// Top bar: "Your Assistant" avatar on the left, brand wordmark centered,
-/// camera icon on the right. Matches the header repeated on every screen
-/// in the Figma file.
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   const AppHeader({super.key});
 

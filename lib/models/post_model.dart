@@ -1,17 +1,15 @@
-/// Simple data model for a single "Smart Post" card.
-/// All values are hardcoded/demo data as suggested by the assignment brief
-/// ("minimum time on backend/API — hardcoded values are fine").
+
 class PostModel {
   final String id;
   final String authorAvatarUrl;
-  final String communityLabel; // e.g. "High-converting in Oriflame Community"
-  final String badgeText; // "Ready to share" or "Trending right now on sale"
+  final String communityLabel; 
+  final String badgeText; 
   final String imageUrl;
   final String productImageUrl;
   final String productName;
   final String productPrice;
-  final String discountLabel; // "30% off"
-  final String songRecommendation; // "Bad Habits by Ed Sheeran"
+  final String discountLabel;
+  final String songRecommendation; 
   final String caption;
   final String referralCode;
   final String referralLink;
@@ -33,20 +31,13 @@ class PostModel {
   });
 }
 
-/// Local path to the real product photo supplied for the demo.
-/// Registered as a Flutter asset in pubspec.yaml (assets/images/).
 const String _eclatPhoto = 'assets/images/1.jpg';
 const String _eclatPhoto2 = 'assets/images/eclat_perfume.jpg';
 const String _eclatPhoto3 = 'assets/images/3.jpg';
 
-/// Local path to the profile/author avatar. Was previously a
-/// `https://i.pravatar.cc/...` network URL — that only shows a photo when
-/// the device/preview has internet access, and silently falls back to the
-/// grey "image not supported" icon otherwise (which is what was showing).
-/// Bundled as an asset instead so the avatar always renders.
+
 const String _authorAvatar = 'assets/images/profile.png';
 
-/// Hardcoded demo posts (mirrors "Content 10 / 11 / 21" from the Figma file).
 final List<PostModel> demoPosts = [
   const PostModel(
     id: 'content_10',

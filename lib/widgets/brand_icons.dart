@@ -129,8 +129,6 @@ class _TikTokPainter extends CustomPainter {
     final noteHeadCenter = Offset(w * 0.38, h * 0.72);
     final noteHeadR = w * 0.20;
 
-    // Colour-fringed layers (cyan/pink) peeking out, then the white note
-    // on top — mirrors TikTok's signature glyph offset in miniature.
     canvas.drawCircle(noteHeadCenter.translate(-1.2, 0.6), noteHeadR, cyan);
     canvas.drawCircle(noteHeadCenter.translate(1.2, -0.6), noteHeadR, pink);
     canvas.drawCircle(noteHeadCenter, noteHeadR, white);

@@ -122,6 +122,7 @@ class _PostCardState extends State<PostCard> {
             ),
           ),
         ),
+        // Top row: avatar + badge/community label + "X of Y" pill.
         Positioned(
           top: 10,
           left: 10,
@@ -159,49 +160,46 @@ class _PostCardState extends State<PostCard> {
                 ),
               ),
               const SizedBox(width: 6),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.black45,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text('${widget.index + 1} of ${widget.total}',
-                        style: const TextStyle(
-                            fontFamily: 'Quicksand',
-                            color: Colors.white,
-                            fontSize: 10)),
-                  ),
-                  const SizedBox(height: 4),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.28),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      children: List.generate(widget.total, (i) {
-                        final bool current = i == widget.index;
-                        return Container(
-                          margin: EdgeInsets.only(top: i == 0 ? 0 : 3),
-                          width: current ? 6 : 4,
-                          height: current ? 6 : 4,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color:
-                                current ? AppColors.primaryGreen : Colors.white,
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
-                ],
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text('${widget.index + 1} of ${widget.total}',
+                    style: const TextStyle(
+                        fontFamily: 'Quicksand',
+                        color: Colors.white,
+                        fontSize: 10)),
               ),
             ],
+          ),
+        ),
+        // Dots indicator.
+        Positioned(
+          top: 214,
+          right: 10,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(0.28),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              children: List.generate(widget.total, (i) {
+                final bool current = i == widget.index;
+                return Container(
+                  margin: EdgeInsets.only(top: i == 0 ? 0 : 3),
+                  width: current ? 6 : 4,
+                  height: current ? 6 : 4,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: current ? AppColors.primaryGreen : Colors.white,
+                  ),
+                );
+              }),
+            ),
           ),
         ),
         Positioned(
@@ -266,61 +264,94 @@ class _PostCardState extends State<PostCard> {
                           color: AppColors.captionCardBg,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: GestureDetector(
-                          onTap: _openEditCaption,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AnimatedSize(
-                                duration: const Duration(milliseconds: 250),
-                                curve: Curves.easeOut,
-                                alignment: Alignment.topLeft,
-                                child: RichText(
-                                  maxLines: _captionExpanded ? null : 3,
-                                  overflow: _captionExpanded
-                                      ? TextOverflow.visible
-                                      : TextOverflow.ellipsis,
-                                  text: TextSpan(
-                                    style: AppTextStyles.caption,
-                                    children: _parseBoldSpans(
-                                        _caption, AppTextStyles.caption),
+                        child: Stack(
+                          children: [
+                            GestureDetector(
+                              onTap: _openEditCaption,
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                    right: _captionExpanded ? 26 : 0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    AnimatedSize(
+                                      duration:
+                                          const Duration(milliseconds: 250),
+                                      curve: Curves.easeOut,
+                                      alignment: Alignment.topLeft,
+                                      child: RichText(
+                                        maxLines: _captionExpanded ? null : 3,
+                                        overflow: _captionExpanded
+                                            ? TextOverflow.visible
+                                            : TextOverflow.ellipsis,
+                                        text: TextSpan(
+                                          style: AppTextStyles.caption,
+                                          children: _parseBoldSpans(
+                                              _caption, AppTextStyles.caption),
+                                        ),
+                                      ),
+                                    ),
+                                    GestureDetector(
+                                      onTap: () => setState(() =>
+                                          _captionExpanded = !_captionExpanded),
+                                      child: Text(
+                                        _captionExpanded
+                                            ? 'see less'
+                                            : 'see more',
+                                        style: const TextStyle(
+                                          fontFamily: 'Oriflame Sans 2.0',
+                                          color: Colors.white70,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'Use my referral code: ${post.referralCode}',
+                                      style: const TextStyle(
+                                        fontFamily: 'Oriflame Sans 2.0',
+                                        color: Colors.white70,
+                                        fontSize: 10.5,
+                                        fontStyle: FontStyle.italic,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Use my referral link: ${post.referralLink}',
+                                      style: const TextStyle(
+                                        fontFamily: 'Oriflame Sans 2.0',
+                                        color: Colors.white70,
+                                        fontSize: 10.5,
+                                        fontStyle: FontStyle.italic,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // Edit button — only shows once the caption is
+                            // expanded (full caption visible), top-right.
+                            if (_captionExpanded)
+                              Positioned(
+                                top: 0,
+                                right: 0,
+                                child: GestureDetector(
+                                  onTap: _openEditCaption,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(4),
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.35),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.edit,
+                                      size: 14,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () => setState(
-                                    () => _captionExpanded = !_captionExpanded),
-                                child: Text(
-                                  _captionExpanded ? 'see less' : 'see more',
-                                  style: const TextStyle(
-                                    fontFamily: 'Oriflame Sans 2.0',
-                                    color: Colors.white70,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'Use my referral code: ${post.referralCode}',
-                                style: const TextStyle(
-                                  fontFamily: 'Oriflame Sans 2.0',
-                                  color: Colors.white70,
-                                  fontSize: 10.5,
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                              Text(
-                                'Use my referral link: ${post.referralLink}',
-                                style: const TextStyle(
-                                  fontFamily: 'Oriflame Sans 2.0',
-                                  color: Colors.white70,
-                                  fontSize: 10.5,
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ],
-                          ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 8),
